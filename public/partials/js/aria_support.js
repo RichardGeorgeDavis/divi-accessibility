@@ -118,7 +118,7 @@ jQuery(document).ready(function($) {
 	});
 
 	// Add role="button" only to non-native clickable Divi controls.
-	$('#et_search_icon, .et_close_search_field, #et_mobile_nav_menu, .et_pb_video_play a').attr('role', 'button');
+	$('#et_search_icon, .et_close_search_field, .et_pb_video_play a').attr('role', 'button');
 
 	//Add aria support to reCAPTCHA
 	$('#g-recaptcha-response').each(function () {
