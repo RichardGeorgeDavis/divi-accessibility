@@ -1,22 +1,15 @@
 # Roadmap / Next Actions
 
-## Current 2.1.11.1 State
+## Current 2.1.12 State
 
-- Latest published maintained-fork release: `2.1.11.1`
-- Published release URL: <https://github.com/RichardGeorgeDavis/divi-accessibility/releases/tag/2.1.11.1>
-- Release commit: `30339c8c5ee9a363093a675771420bdd65f35d98`
-- `2.1.11.1` is a release-patch for CI-state consistency: generated translation artifacts were refreshed and the release metadata/package artifacts were republished cleanly.
-- The published `2.1.11.1` release has both `divi-accessibility-2.1.11.1.zip` and `divi-accessibility-2.1.11.1.zip.sha256`; the verified package SHA-256 is `21ca5633746c520c7a446b32c81b423d183b7783d5ad8d5e7bc09f77104fec7e`.
-- `2.1.11` adds feature-gated asset loading, skip-link visibility controls, slider navigation spacing, and pinch-zoom controls.
-- `2.1.10` plus earlier maintained-fork metadata checks remain the previous baseline for behavior changes.
-- `2.1.7` hardens the GitHub Releases updater by requiring exact zip and `.zip.sha256` assets, verifying update downloads before install, preserving saved settings while merging new defaults, fixing packaged translation loading, and documenting stale-status cleanup.
-- The historical `2.1.6` release has the packaged zip asset only. Checksum assets are required for updater-compatible releases starting with `2.1.7`.
-- Local `2.1.11.1` package smoke passed for install/build/close checks through CI. Dedicated multi-version runtime evidence is still pending manual capture.
+- The [2.1.12 stable release](https://github.com/RichardGeorgeDavis/divi-accessibility/releases/tag/2.1.12) points to commit `79df168370733b61527d9d24b1c177dc1b7e9621`. The [release CI run](https://github.com/RichardGeorgeDavis/divi-accessibility/actions/runs/49626535929) passed.
+- The downloaded `divi-accessibility-2.1.12.zip` contains 67 files matching the tagged source. The published `divi-accessibility-2.1.12.zip.sha256` matches its SHA-256 digest, `caa495f3b8deb5deb94112a675f5f18febd42b8170bcadb867c29eef065f27ae`.
+- The [module support matrix](module-support-matrix.md) records the version-specific pre-release runtime checks. Release verification covered package contents, checksums and CI.
 
 ## Current Next Actions
 
-- Ask reporters or maintainers to validate open accessibility regressions against the published `2.1.11.1` package.
-- Watch the docs-only post-release closeout CI run before considering the batch fully settled.
+- Validate physical-device zoom and screen-reader announcements against the published package. Complete the converted-layout Visual Builder save/reopen check and fixed-sidebar and Theme Builder focus checks.
+- Validate remaining Divi Assistant coactivation cases in a Divi-rendered integration. Recheck fixed-header fragment positioning against the selected header configuration.
 - Keep manual evidence dated and versioned. Do not broaden runtime-tested claims from static checks, package checks, or stale release notes.
 - Keep stale cached worktrees and unmerged local branches untouched until each has an explicit cleanup disposition.
 - Keep `npm run release:check` green before the next release.
