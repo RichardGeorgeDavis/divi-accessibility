@@ -636,7 +636,7 @@ class Divi_Accessibility_Admin {
 
 				$text = trim( $text );
 
-				if ( '' === $text || ! preg_match( '/^\d+(?:\.\d+)?$/', $text ) ) {
+				if ( '' === $text || ! preg_match( '/^\d+(?:\.\d+)?$/', $text ) || (float) $text < 2 ) {
 					$text = $default_text;
 				}
 
@@ -1348,7 +1348,12 @@ class Divi_Accessibility_Admin {
 			'da11y_aria_details'           => 'accessibility.advanced.da11yAriaDetails.*',
 		);
 
-		foreach ( array_keys( $core_modules ) as $module_slug ) {
+		foreach ( $core_modules as $metadata ) {
+			if ( empty( $metadata['name'] ) ) {
+				continue;
+			}
+
+			$module_slug           = $metadata['name'];
 			$module_conversion_map = array();
 
 			if ( isset( $conversion_map[ $module_slug ] ) && is_array( $conversion_map[ $module_slug ] ) ) {
@@ -1370,7 +1375,6 @@ class Divi_Accessibility_Admin {
 			'enable_title_text'              => 'imageMetadata.advanced.showTitle.*',
 			'enable_caption_text'            => 'imageMetadata.advanced.showCaption.*',
 			'enable_description_text'        => 'imageMetadata.advanced.showDescription.*',
-			'title_text'                     => 'imageMetadata.innerContent.titleText.*',
 			'caption_text'                   => 'imageMetadata.innerContent.captionText.*',
 			'description_text'               => 'imageMetadata.innerContent.descriptionText.*',
 			'use_text_overlay'               => 'imageMetadata.decoration.showImageMetaAsOverlay.*',
@@ -1401,8 +1405,8 @@ class Divi_Accessibility_Admin {
 			'image_description_lineheight'   => 'imageMetadata.decoration.descriptionFont.body.font.*.lineHeight',
 			'image_description_alignment'    => 'imageMetadata.decoration.descriptionFont.body.font.*.textAlign',
 		);
-		$image_module_map = isset( $conversion_map['et_pb_image'] ) && is_array( $conversion_map['et_pb_image'] )
-			? $conversion_map['et_pb_image']
+		$image_module_map = isset( $conversion_map['divi/image'] ) && is_array( $conversion_map['divi/image'] )
+			? $conversion_map['divi/image']
 			: array();
 
 		$image_module_map['attributeMap'] = array_merge(
@@ -1424,9 +1428,29 @@ class Divi_Accessibility_Admin {
 				'image_details_border'   => array( $this, 'convert_divi_5_image_helper_border' ),
 			)
 		);
-		$conversion_map['et_pb_image'] = $image_module_map;
+		$conversion_map['divi/image'] = $image_module_map;
 
 		return $conversion_map;
+	}
+
+	/**
+	 * Divi 4 uses title_text for the HTML title as well as the optional visible title.
+	 * Leave the core mapping intact and copy only titles with an Image Helper setting.
+	 */
+	public function copy_converted_image_helper_title( $converted, $module_name, $attrs ) {
+		if ( 'divi/image' !== $module_name || ! isset( $attrs['enable_title_text'] ) ) {
+			return $converted;
+		}
+
+		foreach ( $converted['image']['innerContent'] ?? array() as $breakpoint => $states ) {
+			foreach ( $states as $state => $value ) {
+				if ( isset( $value['titleText'] ) && ! isset( $converted['imageMetadata']['innerContent']['titleText'][ $breakpoint ][ $state ] ) ) {
+					$converted['imageMetadata']['innerContent']['titleText'][ $breakpoint ][ $state ] = $value['titleText'];
+				}
+			}
+		}
+
+		return $converted;
 	}
 
 	/**

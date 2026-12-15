@@ -83,6 +83,12 @@ and footer landmarks. Only the content skip link is enabled by default for
 backward compatibility; navigation and footer links can be enabled and pointed at
 site-specific selectors from the plugin settings.
 
+## Release 2.1.12
+
+Cart links keep their visible WooCommerce count and authored names. Accordion and Toggle titles retain their headings and use native buttons. Divi 5 text-trigger Dropdowns gain keyboard support, and Group Carousel arrows use Divi's own keyboard handling from 5.20 onwards.
+
+The release also preserves accessibility fields and Image Helper metadata during Divi 4-to-5 conversion, improves focus after Back to Top activation, and coordinates accessible viewport output with LC Tweaks. The [module support matrix](docs/module-support-matrix.md) records the tested combinations and remaining manual checks.
+
 ## Release 2.1.11.1
 
 `2.1.11.1` refreshes generated translation assets so CI's required generated-files

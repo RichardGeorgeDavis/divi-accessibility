@@ -1,4 +1,8 @@
 jQuery(document).ready(function($) {
+	var keyboardControls = '.et-pb-arrow-prev, .et-pb-arrow-next, .et-pb-controllers a';
+	if (window._da11y && window._da11y.group_carousel_arrow_keyboard_fallback) {
+		keyboardControls += ', .et_pb_group_carousel_arrow';
+	}
 
 	var sliderLabels = typeof _da11y !== 'undefined' && _da11y.slider_accessibility_labels
 		? _da11y.slider_accessibility_labels
@@ -107,13 +111,13 @@ jQuery(document).ready(function($) {
 		});
 	}
 
-	$(document).on('keydown', '.et-pb-arrow-prev, .et-pb-arrow-next, .et-pb-controllers a', function(event) {
+	$(document).on('keydown', keyboardControls, function(event) {
 		if (event.which === 32) {
 			event.preventDefault();
 		}
 	});
 
-	$(document).on('keyup', '.et-pb-arrow-prev, .et-pb-arrow-next, .et-pb-controllers a', function(event) {
+	$(document).on('keyup', keyboardControls, function(event) {
 		if (isActivationKey(event)) {
 			event.preventDefault();
 			$(this).trigger('click');

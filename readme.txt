@@ -3,7 +3,7 @@ Contributors: RichardGeorgeDavis, campuspress, JoeFusco, alexstine, vebailovity
 Tags: divi, accessibility, accessible, navigation, wcag, a11y, section508, focus, labels, aria
 Requires at least: 6.0
 Tested up to: 6.9.4
-Stable tag: 2.1.11.1
+Stable tag: 2.1.12
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -87,7 +87,7 @@ Support the work:
 
 = Last Recorded Runtime-Tested Integrations =
 
-The latest recorded focused browser runtime evidence is from version 2.1.9, with
+The latest recorded focused browser runtime evidence for a released package is from version 2.1.9, with
 broader Divi 4 and Divi 5 module-matrix evidence recorded for version 2.1.7.
 See docs/module-support-matrix.md and docs/afk-batch-2026-05-10.md in the
 GitHub repository, plus docs/afk-batch-2026-05-19.md for the 2.1.9 focused
@@ -159,6 +159,22 @@ divi-accessibility-*.zip.sha256 checksum asset.
 
 
 == Changelog ==
+
+= 2.1.12 =
+* Keep the displayed WooCommerce item count in cart link names and preserve author-supplied accessible labels.
+* Avoid announcing the entire mobile navigation as a second button when the header has a separate menu control.
+* Preserve accessibility settings and Image Helper metadata during Divi 4 to 5 conversion while retaining the image's HTML title.
+* Support keyboard disclosure for a Divi 5 Dropdown following a text trigger in a Group, including Arrow Down to enter and Escape to close and return focus.
+* Enable Group Carousel arrow keyboard activation on Divi 5 versions before 5.20. Divi 5.20 and later use the core keyboard handler.
+* Added a viewport output action for integrations and skips duplicate metadata when LC Tweaks has already emitted its accessible viewport.
+* Keep visible Image Helper metadata outside linked and lightbox image anchors.
+* Preserve usable image-link ARIA names and retain image-alt/URL fallbacks when ARIA names are empty or unresolved.
+* Preserve Accordion and Toggle heading semantics with native keyboard buttons while retaining existing panel IDs in standalone use and skipping incomplete markup.
+* Reuse Divi Assistant's Accordion button marker and preserve direct native heading buttons; tested direct text-and-link title variants avoid nested controls in both helper orders.
+* Preserve Accordion title text and sibling links when unwrapping Divi Assistant's generated button; remove legacy button semantics and stale state attributes from adopted headings.
+* Preserve native and authored link names, add new-tab context as an accessible description, and retain image-alt/URL fallback only when a link has no visible name.
+* Prevent held-Space scrolling on Back to Top and move focus immediately to a visible page start. Preserve the next Tab and remove temporary tabindex on blur.
+* Require a valid maximum pinch-zoom scale of at least 2 when saving settings and rendering legacy values.
 
 = 2.1.11.1 =
 * Refreshed generated translation assets and ensured release artifacts match the

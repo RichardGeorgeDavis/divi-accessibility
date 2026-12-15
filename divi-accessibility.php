@@ -16,7 +16,7 @@
  * Plugin Name:       Divi Accessibility
  * Plugin URI:        https://github.com/RichardGeorgeDavis/divi-accessibility
  * Description:       Improve Divi accessibility across Divi 4 and Divi 5 with WCAG-aligned fixes.
- * Version:           2.1.11.1
+ * Version:           2.1.12
  * Author:            Richard George Davis
  * Author URI:        https://github.com/RichardGeorgeDavis
  * License:           GPL-2.0-or-later
@@ -32,7 +32,11 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 if ( ! defined( 'DA11Y_VERSION' ) ) {
-	define( 'DA11Y_VERSION', '2.1.11.1' );
+	define( 'DA11Y_VERSION', '2.1.12' );
+}
+
+if ( ! defined( 'DA11Y_VIEWPORT_META_OUTPUT_ACTION' ) ) {
+	define( 'DA11Y_VIEWPORT_META_OUTPUT_ACTION', 'divi_accessibility_viewport_meta_output' );
 }
 
 // Used for referring to the plugin file or basename.

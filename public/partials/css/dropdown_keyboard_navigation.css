@@ -32,6 +32,10 @@ header .menu-item-has-children,
 	opacity: 1;
 	pointer-events: auto;
 }
+.da11y-divi-dropdown-trigger:focus {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
 .da11y-dropdown-toggle::after {
 	content: "";
 	display: block;

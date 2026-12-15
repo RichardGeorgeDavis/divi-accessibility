@@ -163,7 +163,9 @@ class Divi_Accessibility {
 		add_filter( 'et_builder_get_parent_modules', array( $plugin_admin, 'divi_builder_add_accessibility_group' ), 15, 2 );
 		add_filter( 'et_builder_get_child_modules', array( $plugin_admin, 'divi_builder_add_accessibility_group' ), 15, 2 );
 		add_action( 'divi_visual_builder_assets_before_enqueue_scripts', array( $plugin_admin, 'enqueue_divi_5_visual_builder_assets' ) );
-		add_filter( 'divi.conversion.moduleLibrary.conversionMap', array( $plugin_admin, 'register_divi_5_accessibility_conversion_map' ) );
+		// Divi registers each complete module map at priority 10.
+		add_filter( 'divi.conversion.moduleLibrary.conversionMap', array( $plugin_admin, 'register_divi_5_accessibility_conversion_map' ), 20 );
+		add_filter( 'divi.conversion.postConvertAttrs', array( $plugin_admin, 'copy_converted_image_helper_title' ), 10, 3 );
 
 		if ( class_exists( 'Divi_Accessibility_Updater' ) ) {
 			$plugin_updater = new Divi_Accessibility_Updater( DA11Y_FILE, $this->version );

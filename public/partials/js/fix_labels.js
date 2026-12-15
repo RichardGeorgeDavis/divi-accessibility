@@ -5,8 +5,7 @@ jQuery(document).ready(function($) {
 			open_search: 'Open search',
 			open_site_search: 'Open site search',
 			search: 'Search',
-			search_for: 'Search for...',
-			view_cart: 'View cart'
+			search_for: 'Search for...'
 		};
 
 		function isNativelyInteractive(element) {
@@ -34,7 +33,9 @@ jQuery(document).ready(function($) {
 			$(selector).each(function() {
 				var $control = $(this);
 
-				$control.attr('aria-label', label);
+				if (label) {
+					$control.attr('aria-label', label);
+				}
 
 				if (role) {
 					$control.attr('role', role);
@@ -70,7 +71,7 @@ jQuery(document).ready(function($) {
 	setControlLabel('#et_search_icon', labels.open_search, 'button');
 	setControlLabel('.et_pb_menu__icon.et_pb_menu__search-button', labels.open_site_search || labels.open_search, 'button');
 	setControlLabel('.et_close_search_field, .et_pb_menu__icon.et_pb_menu__close-search-button', labels.close_search, 'button');
-	setControlLabel('.et-cart-info, .et_pb_menu__icon.et_pb_menu__cart-button', labels.view_cart, 'link');
+	setControlLabel('.et-cart-info, .et_pb_menu__icon.et_pb_menu__cart-button', null, 'link');
 
 	$(document).on('keydown', '[data-da11y-keyboard-activate="true"]', function(event) {
 		if (13 !== event.which && 32 !== event.which) {

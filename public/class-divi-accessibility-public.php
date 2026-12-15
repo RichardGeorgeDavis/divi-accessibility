@@ -96,17 +96,18 @@ class Divi_Accessibility_Public {
 	 * @since    1.0.2
 	 */
 	public function accessible_viewport_meta() {
-		if ( ! $this->can_load( 'pinch_zoom' ) ) {
+		if ( ! $this->can_load( 'pinch_zoom' ) || did_action( 'lc_tweaks_accessible_viewport_meta_output' ) ) {
 			return;
 		}
 
 		$pinch_zoom_val = isset( $this->settings['pinch_zoom_val'] ) ? (string) $this->settings['pinch_zoom_val'] : '5';
-		$pinch_zoom_val = trim( preg_replace( '/[^0-9\.]+/', '', $pinch_zoom_val ) );
-		if ( '' === $pinch_zoom_val ) {
+		$pinch_zoom_val = trim( $pinch_zoom_val );
+		if ( ! preg_match( '/^\d+(?:\.\d+)?$/', $pinch_zoom_val ) || (float) $pinch_zoom_val < 2 ) {
 			$pinch_zoom_val = '5';
 		}
 
 		echo '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=' . esc_attr( $pinch_zoom_val ) . ', user-scalable=yes" />';
+		do_action( DA11Y_VIEWPORT_META_OUTPUT_ACTION, $pinch_zoom_val );
 	}
 
 	/**
@@ -206,6 +207,10 @@ class Divi_Accessibility_Public {
 			);
 		}
 		if ( $this->can_load( 'slider_accessibility' ) ) {
+			// Divi 5.20 added native keyboard activation for Group Carousel arrows.
+			$data['group_carousel_arrow_keyboard_fallback'] = defined( 'ET_BUILDER_PRODUCT_VERSION' )
+				&& version_compare( ET_BUILDER_PRODUCT_VERSION, '5.0', '>=' )
+				&& version_compare( ET_BUILDER_PRODUCT_VERSION, '5.20', '<' );
 			$data['slider_accessibility_labels'] = array(
 				'previous'    => __( 'Previous slide', 'divi-accessibility' ),
 				'next'        => __( 'Next slide', 'divi-accessibility' ),
@@ -262,6 +267,9 @@ class Divi_Accessibility_Public {
 		}
 		if ( $this->can_load( 'focusable_modules' ) ) {
 			$resources[] = 'focusable_modules';
+		}
+		if ( $this->can_load( 'cart_labels' ) ) {
+			$resources[] = 'cart_labels';
 		}
 		if ( $this->can_load( 'fix_labels' ) ) {
 			$resources[] = 'fix_labels';
@@ -557,6 +565,10 @@ class Divi_Accessibility_Public {
 	 * @return    boolean
 	 */
 	public function can_load( $option ) {
+
+		if ( 'cart_labels' === $option ) {
+			return $this->can_load( 'fix_labels' ) || $this->can_load( 'aria_support' );
+		}
 
 		if ( 'divi_version_compat' === $option ) {
 			return null !== $this->get_divi_major_version();
@@ -1111,10 +1123,21 @@ class Divi_Accessibility_Public {
 		}
 
 		if ( $container->hasChildNodes() ) {
-			if ( $image_wrap->nextSibling ) {
-				$image_wrap->parentNode->insertBefore( $container, $image_wrap->nextSibling );
+			$insertion_reference = $image_wrap;
+			$insertion_parent    = $image_wrap->parentNode;
+			if (
+				$insertion_parent instanceof DOMElement
+				&& 'a' === strtolower( $insertion_parent->tagName )
+				&& $insertion_parent->parentNode instanceof DOMNode
+			) {
+				$insertion_reference = $insertion_parent;
+				$insertion_parent    = $insertion_parent->parentNode;
+			}
+
+			if ( $insertion_reference->nextSibling ) {
+				$insertion_parent->insertBefore( $container, $insertion_reference->nextSibling );
 			} else {
-				$image_wrap->parentNode->appendChild( $container );
+				$insertion_parent->appendChild( $container );
 			}
 			$changed = true;
 		}

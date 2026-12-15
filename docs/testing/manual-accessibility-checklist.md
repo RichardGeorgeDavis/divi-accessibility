@@ -35,6 +35,13 @@ Use this checklist for release smoke tests and module support updates. These che
 - Confirm background content is isolated from screen readers while the mobile menu is open when the plugin option is enabled.
 - Repeat with known third-party menu integrations such as Divi Pixel when relevant.
 
+### Divi 5 Dropdown Module
+
+- Place a Dropdown immediately after a text trigger in a Group. Include a panel link and run the checks with both click and hover triggers.
+- Open the panel with the keyboard and press Escape while the trigger is focused. The panel must close and the trigger must report `aria-expanded="false"`.
+- With the trigger focused, Arrow Down must open the panel and focus its first available link or control. Press Escape on that control. Focus must return to the trigger and the hover panel must stay closed.
+- Repeat with a panel containing text only. Arrow Down must open it and leave focus on the trigger. Check that Escape closes only the innermost open disclosure in a nested layout.
+
 ## Search, Cart, And Account Controls
 
 - Confirm search open and close controls have accessible names.
@@ -48,6 +55,8 @@ Use this checklist for release smoke tests and module support updates. These che
 - Confirm dot controls expose slide-specific labels.
 - Confirm current/changed slide state is understandable.
 - Confirm reduced-motion preference prevents or limits motion where the plugin supports it.
+
+- On Divi 5.19.1, compare Group Carousel with the Slider setting off and on. Tab to each arrow, then use Enter and Space separately: core alone should not activate these arrows, while the plugin fallback should produce exactly one click and slide change per activation. Pointer activation should move once in either setting. On Divi 5.20 or later, confirm native core handling produces exactly one activation with the plugin setting both off and on, with no duplicate click. Compare pointer activation and confirm hidden or cloned slides retain their tab exclusions.
 
 ## Contact Forms
 

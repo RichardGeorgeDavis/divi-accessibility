@@ -12,6 +12,7 @@ enabled and populated.
 - `docs/roadmap-next-actions.md`: current maintained-fork release state and next actions.
 - `docs/release-2.1.0-handover.md`: historical release handover state.
 - `docs/module-support-matrix.md`: module support evidence and known limitations.
+- `docs/lc-tweaks-divi-assistant-cross-repo-review.md`: cross-repo ownership, Divi Assistant comparison, open candidates, and repeatable review steps for LC Tweaks and Divi Accessibility.
 - `docs/testing/manual-accessibility-checklist.md`: current manual runtime checklist.
 - `docs/upstream-triage-map.md`: upstream issue and pull-request triage map.
 
